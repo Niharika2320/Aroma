@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===================== SEO META TAGS ===================== -->
+  <title>Aroma Café & Kitchen | Bangalore's Finest Specialty Coffee</title>
+  <meta name="description"
+    content="Aroma Café & Kitchen — where every cup is a masterpiece. Specialty coffee, curated food, and a warm ambience in the heart of Bangalore." />
+  <meta name="keywords"
+    content="cafe bangalore, specialty coffee, coffee shop bangalore, best cafe, aroma cafe, cafe near me" />
+  <meta name="author" content="Aroma Café & Kitchen" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://aromacafe.in/" />
+
+  <!-- Open Graph (for social sharing) -->
+  <meta property="og:title" content="Aroma Café & Kitchen | Bangalore's Finest Specialty Coffee" />
+  <meta property="og:description" content="Specialty coffee, curated food, and a warm cozy ambience." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aromacafe.in/" />
+  <meta property="og:image" content="https://aromacafe.in/images/hero.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aroma Café & Kitchen" />
+  <meta name="twitter:description" content="Specialty coffee, curated food, and a warm cozy ambience in Bangalore." />
+
+  <!-- Schema.org Structured Data for Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Aroma Café & Kitchen",
+    "description": "Specialty coffee, curated food, and warm ambience in Bangalore.",
+    "url": "https://aromacafe.in",
+    "telephone": "+91-9999999999",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "12, 3rd Cross, Byatarayanapura
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560026",
+      "addressCountry": "IN"
+    },
+    "openingHours": "Mo-Su 08:00-23:00",
+    "servesCuisine": ["Coffee", "Continental", "Indian"],
+    "priceRange": "₹₹"
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #eef3ee;
+      --dark: #0f1f14;
+      --green: #2d5a3d;
+      --sage: #7aaa8a;
+      --accent: #b5d4bc;
+      --light: #f4f8f5;
+      --text: #1c3024;
+      --muted: #6b8f76;
+      --ff-head: 'Playfair Display', Georgia, serif;
+      --ff-body: 'Jost', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--light);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(15, 31, 20, 0.93);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-logo {
+      font-family: var(--ff-head);
+      font-size: 1.5rem;
+      color: #fff;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--sage);
+    }
+
+    .nav-cta {
+      background: var(--sage);
+      color: var(--dark) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent) !important;
+      color: var(--dark) !important;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.05);
+      animation: heroZoom 8s ease forwards;
+    }
+
+    @keyframes heroZoom {
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10, 25, 15, 0.55) 0%, rgba(10, 25, 15, 0.25) 50%, rgba(10, 25, 15, 0.72) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 2rem;
+      animation: fadeUp 1.2s 0.3s both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-family: var(--ff-head);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto 2.2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.85rem 2.2rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.25s;
+      font-family: var(--ff-body);
+      font-weight: 500;
+    }
+
+    .btn-gold {
+      background: var(--sage);
+      color: var(--dark);
+    }
+
+    .btn-gold:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #fff;
+      margin-left: 1rem;
+    }
+
+    .btn-outline:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: fadeUp 1s 1.5s both;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.3);
+      animation: scrollPulse 2s infinite;
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        height: 40px;
+      }
+
+      50% {
+        opacity: 1;
+        height: 56px;
+      }
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 6rem 4rem;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.8rem;
+    }
+
+    h2 {
+      font-family: var(--ff-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    h2 em {
+      font-style: italic;
+      color: var(--green);
+    }
+
+    .lead {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .about-img:hover img {
+      transform: scale(1.04);
+    }
+
+    .about-img::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      width: 60%;
+      height: 60%;
+      border: 2px solid var(--sage);
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    /* ===== PILLARS ===== */
+    .pillars {
+      background: var(--dark);
+    }
+
+    .pillars h2 {
+      color: #fff;
+    }
+
+    .pillars .lead {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--sage);
+    }
+
+    .pillar-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pillar-body {
+      padding: 1.5rem;
+    }
+
+    .pillar-body h3 {
+      font-family: var(--ff-head);
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+
+    .pillar-body p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.7;
+    }
+
+    /* ===== BARISTA FEATURE ===== */
+    .barista {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .barista-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=1600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .barista-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(10, 25, 15, 0.9) 45%, transparent 100%);
+    }
+
+    .barista-content {
+      position: relative;
+      z-index: 2;
+      padding: 5rem 5rem;
+      max-width: 560px;
+    }
+
+    .barista-content h2 {
+      color: #fff;
+    }
+
+    .barista-content .lead {
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 2rem;
+    }
+
+
+
+    /* ===== VISIT ===== */
+    .visit {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .visit-info h2 {
+      margin-bottom: 2rem;
+    }
+
+    .info-block {
+      margin-bottom: 1.8rem;
+    }
+
+    .info-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.3rem;
+    }
+
+    .info-block p {
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .visit-map {
+      background: rgba(45, 90, 61, 0.06);
+      border-radius: 4px;
+      overflow: hidden;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed rgba(45, 90, 61, 0.25);
+    }
+
+    .map-placeholder {
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .map-placeholder svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+      opacity: 0.4;
+    }
+
+    .map-placeholder p {
+      font-size: 0.85rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      padding: 4rem 4rem 2rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand .nav-logo {
+      display: block;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      max-width: 300px;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-col ul li a {
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--sage);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ===== DISCLAIMER BANNER ===== */
+    .disclaimer {
+      background: #0a1510;
+      border-top: 2px solid var(--sage);
+      padding: 1.2rem 4rem;
+      text-align: center;
+    }
+
+    .disclaimer p {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.6;
+    }
+
+    .disclaimer strong {
+      color: var(--sage);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .about,
+      .visit {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .about-img::after {
+        display: none;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .barista-content {
+        padding: 3rem 1.5rem;
+        max-width: 100%;
+      }
+
+      .barista-bg {
+        background-attachment: scroll;
+      }
+
+      .disclaimer {
+        padding: 1.2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Aroma Café</a>
+    <ul class="nav-links">
+      <li><a href="#about">Story</a></li>
+      <li><a href="#craft">Craft</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#visit" class="nav-cta btn">Reserve</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">☕ Specialty Coffee &amp; Kitchen · Bangalore</span>
+      <h1>Where Every Sip Tells<br>a <em>Story</em></h1>
+      <p>A cozy sanctuary crafted for slow mornings, long conversations, and coffee made with intention.</p>
+      <a href="#visit" class="btn btn-gold">Reserve a Table</a>
+      <a href="#about" class="btn btn-outline">Our Story</a>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&auto=format&fit=crop"
+        alt="Aroma Café cozy interior with warm lighting" loading="lazy" />
+    </div>
+    <div class="about-text">
+      <p class="section-label">Our Story</p>
+      <h2>Born from a love of <em>slow coffee</em></h2>
+      <p class="lead">Aroma Café & Kitchen started with a simple belief — that great coffee deserves a great space.
+        Nestled in the heart of Bangalore, we created a sanctuary where time slows down, aromas fill the air, and every
+        cup is brewed with craft and care.</p>
+      <br><br>
+      <p class="lead">Whether you're catching up with a friend, working quietly, or simply watching the world go by —
+        this is your place.</p>
+      <br><br>
+      <a href="#visit" class="btn btn-gold">Visit Us</a>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="pillars" id="craft">
+    <p class="section-label">What We Offer</p>
+    <h2>Three Pillars of <em>Aroma</em></h2>
+    <p class="lead">From the first pour to the last bite, every detail is curated for your experience.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&auto=format&fit=crop"
+          alt="Specialty latte art at Aroma Café" loading="lazy" />
+        <div class="pillar-body">
+          <h3>Specialty Coffee</h3>
+          <p>Single-origin beans, precision-brewed. Every cup is balanced, smooth, and designed to linger.</p>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700&auto=format&fit=crop"
+          alt="Warm ambience at Aroma Café" loading="lazy" />
+        <div class="pillar-body">
+          <h3>Warm Ambience</h3>
+          <p>Exposed brick, warm Edison bulbs, and hanging greens — a space that feels like coming home.</p>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&auto=format&fit=crop"
+          alt="Skilled barista at Aroma Café" loading="lazy" />
+        <div class="pillar-body">
+          <h3>Skilled Craft</h3>
+          <p>Our baristas are trained artisans. Every tamper, every pour, every latte art — made with mastery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARISTA PARALLAX -->
+  <div class="barista">
+    <div class="barista-bg"></div>
+    <div class="barista-overlay"></div>
+    <div class="barista-content">
+      <p class="section-label">The Craft</p>
+      <h2>Coffee is our <em>art form</em></h2>
+      <p class="lead">We obsess over every detail — the grind size, the water temperature, the extraction time. Not
+        because we have to, but because we love it.</p>
+      <a href="#visit" class="btn btn-gold">Come Experience It</a>
+    </div>
+  </div>
+
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="visit-info">
+      <p class="section-label">Find Us</p>
+      <h2>Visit <em>Aroma</em></h2>
+      <div class="info-block">
+        <p class="info-label">Address</p>
+        <p>12, 3rd Cross, Byatarayanapura <br>Bengaluru, Karnataka — 560026</p>
+      </div>
+      <div class="info-block">
+        <p class="info-label">Hours</p>
+        <p>Monday – Sunday<br>8:00 AM – 11:00 PM</p>
+      </div>
+      <div class="info-block">
+        <p class="info-label">Contact</p>
+        <p>+91 9999999999<br>hello@aromacafe.in</p>
+      </div>
+      <a href="tel:+919876543210" class="btn btn-gold">Call to Reserve</a>
+    </div>
+    <div class="visit-map">
+      <div class="map-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+          <circle cx="12" cy="9" r="2.5" />
+        </svg>
+        <p>Embed Google Maps here<br><small>maps.google.com → Share → Embed</small></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Aroma Café</a>
+        <p>A sanctuary for coffee lovers in Bangalore. Crafted with love, served with warmth.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#craft">The Craft</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Zomato</a></li>
+          <li><a href="#">Swiggy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Aroma Café & Kitchen. All rights reserved.</p>
+      <p>Images sourced from <a href="https://unsplash.com" style="color:var(--sage);text-decoration:none;">Unsplash</a>
+        under free license.</p>
+    </div>
+  </footer>
+
+  <!-- DISCLAIMER BANNER -->
+  <div class="disclaimer">
+    <p>
+      <strong>⚠️ Study &amp; Learning Purpose Only</strong> — This website is a <strong>fictional demo</strong> created
+      purely for educational and web development practice.
+      "Aroma Café & Kitchen" is not a real business. All content, names, prices, and contact details are fabricated.
+      This project is <strong>not intended for commercial use</strong>. Images are sourced from free stock platforms for
+      non-commercial learning purposes only.
+    </p>
+  </div>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+  </script>
+
+</body>
+
+</html>
